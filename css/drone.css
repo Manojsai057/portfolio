@@ -1,0 +1,167 @@
+/* Interactive 3D drone shown inside the drone project dialog */
+.viewer {
+  position: relative;
+  height: clamp(300px, 50vh, 440px);
+  overflow: hidden;
+  transition: height 0.5s ease;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(60% 55% at 50% 60%, rgba(106, 165, 255, 0.2), transparent 70%),
+    radial-gradient(40% 35% at 50% 88%, rgba(255, 106, 43, 0.16), transparent 70%),
+    linear-gradient(180deg, #0f1424, #070910);
+}
+.viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.viewer canvas:active {
+  cursor: grabbing;
+}
+.viewer-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.viewer.is-exploded {
+  height: clamp(340px, 62vh, 560px);
+}
+/* Each label is positioned from script at the part it names */
+.viewer-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -12px 0 0 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.82);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+}
+.viewer-label::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 106, 43, 0.3);
+}
+.viewer-bar {
+  position: absolute;
+  inset: auto 14px 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.viewer-toggle {
+  pointer-events: auto;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--accent), #ff9440);
+  color: #180a02;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(255, 106, 43, 0.35);
+}
+.viewer-toggle[aria-pressed='true'] {
+  background: #1b2134;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.viewer-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.viewer-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  place-items: center;
+  color: var(--muted);
+}
+.viewer.is-unavailable .viewer-fallback {
+  display: grid;
+}
+.viewer.is-unavailable canvas,
+.viewer.is-unavailable .viewer-bar {
+  display: none;
+}
+.project-copy > .viewer-note {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Parts list under the description */
+.part-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.part-details div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.86rem;
+}
+.part-details strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+}
+.part-details strong::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1aa3bb;
+}
+.part-details div:nth-child(2) strong::before {
+  background: #e0b64e;
+}
+.part-details div:nth-child(3) strong::before {
+  background: #4f7cf0;
+}
+.part-details div:nth-child(4) strong::before {
+  background: #2fae5e;
+}
+.part-details div:nth-child(5) strong::before {
+  background: #8f9bb3;
+}
+.part-details div:nth-child(6) strong::before {
+  background: var(--accent);
+}
+.part-details p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+@media (max-width: 620px) {
+  .part-details {
+    grid-template-columns: 1fr 1fr;
+  }
+  .viewer-hint {
+    display: none;
+  }
+}

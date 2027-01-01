@@ -2,7 +2,7 @@
 
 My personal portfolio: a single-page site with a 3D drone that flies alongside the page as you scroll.
 
-**Live site:** https://portfolio-xi-two-6glf6azc8v.vercel.app
+**Live site:** https://manojsai.vercel.app
 
 ## What's in it
 
